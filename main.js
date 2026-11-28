@@ -5,4 +5,11 @@ const items = await response.json()
 
 document.querySelector('#summary').textContent = `มีอุปกรณ์ ${items.length} รายการ`
 
+const equipmentList = document.querySelector('#equipment-list')
 
+for (const item of items) {
+  const listItem = document.createElement('li')
+  const status = item.available ? 'ว่าง' : 'ถูกยืม'
+  listItem.textContent = `${item.name} - ${status}`
+  equipmentList.append(listItem)
+}
